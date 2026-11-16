@@ -121,7 +121,7 @@
   }
   function prompt(text) {
     const node = element("div", undefined, "command-echo");
-    node.append(element("span", "visitor", "prompt-user"), element("span", "@", "muted"), element("span", "cachytoki", "prompt-host"), element("span", ":~", "muted"), element("span", "❯", "prompt-symbol"), document.createTextNode(text));
+    node.append(element("span", "visitor", "prompt-user"), element("span", "@", "muted"), element("span", "cachy-Web", "prompt-host"), element("span", ":~", "muted"), element("span", "❯", "prompt-symbol"), document.createTextNode(text));
     return node;
   }
   function detectBrowserEngine(browser = navigator) {
