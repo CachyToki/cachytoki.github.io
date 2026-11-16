@@ -1,0 +1,84 @@
+/* Database page additions on top of ../index.css */
+.db-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: -1.25rem 0 1.5rem;
+    animation: fadeIn 0.8s ease-out both;
+}
+.db-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+.db-stack .card {
+    scroll-margin-top: 1.5rem;
+}
+.db-stack .card:nth-child(2) { animation-delay: 0.06s; }
+.db-stack .card:nth-child(3) { animation-delay: 0.12s; }
+.db-stack .card:nth-child(4) { animation-delay: 0.18s; }
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.9rem;
+}
+.media-item {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.media-item img,
+.media-item video {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--paper-solid);
+    box-shadow: var(--shadow-sm);
+}
+.media-item img {
+    height: auto;
+}
+.media-item video {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+.media-item a {
+    display: block;
+    border-radius: var(--radius-sm);
+    transition: transform 0.25s ease;
+}
+.media-item a:hover {
+    transform: translateY(-3px);
+}
+.media-item figcaption {
+    font-size: 0.83rem;
+    color: var(--ink-sub);
+    line-height: 1.4;
+}
+.media-item .note {
+    color: var(--ink-faint);
+}
+
+.link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+}
+.link-list a {
+    color: var(--ink-sub);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+.link-list a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}

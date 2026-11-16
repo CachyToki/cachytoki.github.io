@@ -1,0 +1,62 @@
+/* Links page additions on top of ../index.css */
+.links-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.link-list a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper-solid);
+    color: var(--ink-sub);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.2s ease;
+}
+.link-list a:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+    color: var(--ink);
+}
+.link-list strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+.link-list .note {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.84rem;
+    color: var(--ink-faint);
+}
+.link-list .url {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+}
+
+@media (max-width: 700px) {
+    .link-list .url {
+        margin-left: 0;
+        flex-basis: 100%;
+    }
+}
