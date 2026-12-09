@@ -41,15 +41,15 @@
 
   const devices = [
     { name: "Nothing Phone (3)", role: t("Main phone", "メインのスマートフォン"), specs: { SoC: "Snapdragon 8s Gen 4", RAM: "LPDDR5X 16GB", Storage: "UFS 4.0 512GB", OS: "Nothing OS 5.0 (Android 17)", Browser: "Ironfox" } },
-    { name: "Google Pixel 6a", role: t("Sub phone", "サブのスマートフォン"), specs: { SoC: "Google Tensor", RAM: "LPDDR5 6GB", Storage: "UFS 3.1 128GB", OS: "LineageOS 23.2 (Android 16)", Browser: "Ironfox" } },
-    { name: "Lenovo ThinkPad T14 Gen 5 (AMD)", role: t("Daily use", "普段使い"), specs: { CPU: "AMD Ryzen 7 PRO 8840U", RAM: "Kingston DDR5-5600 32GB", GPU: "AMD Radeon 780M (iGPU)", Storage: "Micron PCIe 4.0 NVMe 512GB", OS: "CachyOS (Arch-based)", Desktop: "KDE Plasma", IDE: "Zed/Neovim(Vim)", Browser: "Zen" } },
-    { name: "Custom Build PC", role: t("Gaming", "ゲーミング"), specs: { Chassis: "Antec P30 Air", MotherBoard: "ASRock B850 Challenger WiFi", CPU: "AMD Ryzen 9700X", RAM: "Patriot Viper Venom DDR5-6000 CL30 32GB(16x2)", GPU: "ASRock Challenger Radeon RX 9060 XT 16GB OC", Storage: "Biwin NV7400 PCIe 4.0 NVMe 1TB & Patriot P300 PCIe 3.0 NVME 512GB", OS: "Windows 11 (ReviOS)", Browser: "Zen" } },
+    { name: "Google Pixel 6a", role: t("Sub phone, planning to switch to Pixel 9a", "サブのスマートフォン・Pixel 9aへ乗り換え予定"), specs: { SoC: "Google Tensor", RAM: "LPDDR5 6GB", Storage: "UFS 3.1 128GB", OS: "GrapheneOS (Android 17)", Browser: "Ironfox/Vanadium" } },
+    { name: "Lenovo ThinkPad T14 Gen 5 (AMD)", role: t("Daily use", "普段使い"), specs: { CPU: "AMD Ryzen 7 PRO 8840U", RAM: "Kingston DDR5-5600 32GB", GPU: "AMD Radeon 780M (iGPU)", Storage: "Micron PCIe 4.0 NVMe 512GB", OS: "Windows 11 Home", IDE: "VSCodium/Notepad++", Browser: "Zen" } },
+    { name: "Custom Build PC", role: t("Gaming", "ゲーミング"), specs: { Chassis: "Antec P30 Air", MotherBoard: "ASRock B850 Challenger WiFi", CPU: "AMD Ryzen 7 9700X", RAM: "Patriot Viper Venom DDR5-6000 CL30 32GB(16GBx2)", GPU: "ASRock Challenger Radeon RX 9060 XT 16GB OC", Storage: "Biwin NV7400 PCIe 4.0 NVMe 1TB & Patriot P300 PCIe 3.0 NVME 512GB", OS: "Windows 11 (ReviOS)", IDE: "VSCodium/Notepad++", Browser: "LibreWolf" } },
   ];
   const games = [
     ["01", t("Blue Archive", "ブルーアーカイブ"), "https://www.nexon.com/main/en/Blue%20Archive/"],
     ["02", t("Arknights: Endfield", "アークナイツ：エンドフィールド"), "https://endfield.gryphline.com/"],
-    ["03", t("Zenless Zone Zero", "ゼンレスゾーンゼロ"), "https://zenless.hoyoverse.com/en/"],
-    ["04", "Hot Dogs, Horseshoes & Hand Grenades (H3VR)", "https://store.steampowered.com/app/450540/"],
+    ["03", "ULTRAKILL", "https://store.steampowered.com/app/1229490"],
+    ["04", "Hot Dogs, Horseshoes & Hand Grenades 2 (H3VR2)", "https://www.meta.com/experiences/hot-dogs-horseshoes-hand-grenades-2/26291709480509388/"],
   ];
   const links = [
     ["twitter", "Twitter / X", "https://x.com/CachyToki3655"],
@@ -69,7 +69,6 @@
     about: t("A little about me", "自己紹介"),
     devices: t("Daily drivers & full specs", "愛用デバイスと詳しいスペック"),
     games: t("Games I like", "好きなゲーム"),
-    gallery: t("Four photos from my gallery", "ギャラリーの写真4枚"),
     links: t("Find me & explore the site", "SNSとサイト内のリンク"),
     ls: t("List the profile files", "プロフィールのファイル一覧を表示"),
     "cat <file>": t("Read a .txt file (try about.txt)", ".txtファイルを表示（例：cat about.txt）"),
@@ -310,7 +309,7 @@
           title(result, "~/cachytoki/about.txt");
           line(result, t("Hey, I'm CachyToki.", "こんにちは、CachyTokiです。"));
           line(result, t("Welcome to my little corner of the internet. I'm an enthusiast of Blue Archive, tech, anime and guns.", "インターネットの片隅へようこそ。ブルーアーカイブ、テクノロジー、アニメ、銃が好きです。"));
-          line(result, t("Explore my daily drivers, games I like, and gallery using the commands or the file explorer.", "コマンドやエクスプローラーから、愛用デバイス、好きなゲーム、ギャラリーをご覧ください。"));
+          line(result, t("Explore my daily drivers and games I like using the commands or the file explorer.", "コマンドやエクスプローラーから、愛用デバイスや好きなゲームをご覧ください。"));
           line(result, t("This Website made by GPT-6.1 Sol by OpenAI. which means I vibe coded this website.", "このウェブサイトはOpenAIのGPT-6.1 Solを使って作りました。いわゆるバイブコーディングです。"));
           break;
         case "devices":
@@ -323,21 +322,11 @@
           }
           break;
         case "games": title(result, t("~/cachytoki/games.txt — Games I like", "~/cachytoki/games.txt — 好きなゲーム")); linkRows(result, games); break;
-        case "gallery": {
-          title(result, "~/cachytoki/gallery/");
-          const grid = element("div", undefined, "gallery");
-          for (let i = 1; i <= 4; i++) {
-            const link = element("a"); link.href = `../imgs/Gallery/${i}.webp`; link.target = "_blank"; link.rel = "noopener noreferrer";
-            const image = element("img"); image.src = `../imgs/Gallery/${i}_Compressed.webp`; image.alt = t(`Gallery photo ${i}`, `ギャラリーの写真${i}`); image.loading = "lazy"; image.width = 640; image.height = 360;
-            link.append(image, document.createTextNode(`0${i}.webp ↗`)); grid.append(link);
-          }
-          result.append(grid); line(result, t("Select a photo to open the full image.", "写真を選ぶと元のサイズで開きます。"), "muted"); break;
-        }
         case "links": title(result, "~/cachytoki/links.txt"); linkRows(result, links); break;
         case "ls":
           title(result, "~/cachytoki");
-          line(result, "about.txt    devices.txt    games.txt    gallery/    links.txt");
-          line(result, t("Read a file with cat about.txt, or type gallery to browse photos.", "cat about.txt でファイルを表示、gallery で写真を閲覧できます。"), "muted"); break;
+          line(result, "about.txt    devices.txt    games.txt    links.txt");
+          line(result, t("Read a file with cat about.txt.", "cat about.txt でファイルを表示できます。"), "muted"); break;
         case "help": {
           title(result, t("A few ways to look around", "使い方のヒント"));
           const list = element("dl", undefined, "command-list");
@@ -356,7 +345,7 @@
         case "ikisugi": {
           const url = command === "typeme"
             ? "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-            : "https://www.youtube.com/watch?v=MFwtpM21wWc";
+            : "https://www.youtube.com/watch?v=RkcI7ase0H0";
           window.open(url, "_blank", "noopener,noreferrer");
           line(result, t("Opening YouTube in a new tab. If nothing opens, follow the link below.", "YouTubeを新しいタブで開きます。開かない場合は下のリンクを選んでください。"), "muted");
           linkRows(result, [[command, t("Watch on YouTube", "YouTubeで見る"), url]]);

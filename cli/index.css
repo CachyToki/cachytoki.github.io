@@ -105,10 +105,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .device h3 span { color: var(--warm); font-size: 10px; }
 .device .facts { border-left: 1px solid var(--line); padding-left: 15px; }
 .device .facts dt { color: var(--muted); }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
-.gallery a { display: block; text-decoration: none; font-size: 10px; }
-.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--line); border-radius: 3px; margin-bottom: 5px; }
-.gallery a:hover img { border-color: var(--accent); }
 .error { color: var(--red); }
 .input-area { padding: 16px 30px 20px; border-top: 1px solid var(--line); background: var(--sidebar); }
 .input-hint { margin: 0 0 12px; color: var(--muted); font-size: 10px; }
