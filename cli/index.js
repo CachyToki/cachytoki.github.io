@@ -43,7 +43,7 @@
     { name: "Nothing Phone (3)", role: t("Main phone", "メインのスマートフォン"), specs: { SoC: "Snapdragon 8s Gen 4", RAM: "LPDDR5X 16GB", Storage: "UFS 4.0 512GB", OS: "Nothing OS 5.0 (Android 17)", Browser: "Ironfox" } },
     { name: "Google Pixel 6a", role: t("Sub phone, planning to switch to Pixel 9a", "サブのスマートフォン・Pixel 9aへ乗り換え予定"), specs: { SoC: "Google Tensor", RAM: "LPDDR5 6GB", Storage: "UFS 3.1 128GB", OS: "GrapheneOS (Android 17)", Browser: "Ironfox/Vanadium" } },
     { name: "Lenovo ThinkPad T14 Gen 5 (AMD)", role: t("Daily use", "普段使い"), specs: { CPU: "AMD Ryzen 7 PRO 8840U", RAM: "Kingston DDR5-5600 32GB", GPU: "AMD Radeon 780M (iGPU)", Storage: "Micron PCIe 4.0 NVMe 512GB", OS: "Windows 11 Home", IDE: "VSCodium/Notepad++", Browser: "Zen" } },
-    { name: "Custom Build PC", role: t("Gaming", "ゲーミング"), specs: { Chassis: "Antec P30 Air", MotherBoard: "ASRock B850 Challenger WiFi", CPU: "AMD Ryzen 7 9700X", RAM: "Patriot Viper Venom DDR5-6000 CL30 32GB(16GBx2)", GPU: "ASRock Challenger Radeon RX 9060 XT 16GB OC", Storage: "Biwin NV7400 PCIe 4.0 NVMe 1TB & Patriot P300 PCIe 3.0 NVME 512GB", OS: "Windows 11 (ReviOS)", IDE: "VSCodium/Notepad++", Browser: "LibreWolf" } },
+    { name: "Custom Build PC", role: t("Gaming", "ゲーミング"), specs: { Chassis: "Antec P30 Air", MotherBoard: "ASRock B850 Challenger WiFi", CPU: "AMD Ryzen 7 9700X", RAM: "Patriot Viper Venom DDR5-6000 CL30 32GB(16GBx2)", GPU: "ASRock Challenger Radeon RX 9060 XT 16GB OC", Storage: "Biwin NV7400 PCIe 4.0 NVMe 1TB & Patriot P300 PCIe 3.0 NVME 512GB", OS: "NixOS 26.11 (KDE Plasma) / Windows 11 (ReviOS) — dual-boot", IDE: "VSCodium/Notepad++", Browser: "LibreWolf" } },
   ];
   const games = [
     ["01", t("Blue Archive", "ブルーアーカイブ"), "https://www.nexon.com/main/en/Blue%20Archive/"],
